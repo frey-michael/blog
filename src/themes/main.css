@@ -1,4 +1,61 @@
 body {
-  background-color: #b39546;
-  font-family: 'Lucida Console', 'Courier New', monospace;
+	background-color: #b39546;
+	font-family: 'Lucida Console', 'Courier New', monospace;
+}
+
+.post,
+.post-tile {
+	color: black;
+	background-color: #f5f4f0;
+	border: 2px solid black;
+	border-radius: 25px;
+	padding-top: 20px;
+	height: fit-content;
+	text-decoration: none;
+}
+
+.post-tile {
+	text-align: center;
+	margin: 0 min(25px, 5%) min(25px, 5%);
+	min-width: 200px;
+	max-width: 500px;
+}
+
+.post-tile .title {
+	margin: 0 10px;
+	font-size: larger;
+	font-weight: bold;
+}
+
+.post-tile .summary {
+	margin: 20px 10px;
+	font-size: medium;
+}
+
+.post {
+	margin: 0 5% 3%;
+}
+
+.post > .title {
+	text-align: center;
+	margin: 0 max(20px, 5%);
+	hyphens: auto;
+}
+
+.post > .post-date {
+	text-align: left;
+	margin: 5px max(20px, 5%);
+	font-size: medium;
+}
+
+.post > .content {
+	font-size: medium;
+	hyphens: auto;
+	margin: min(max(20px, 3%), 40px);
+}
+
+.post > .content img {
+	display: block;
+	margin: min(max(20px, 3%), 40px) auto;
+	max-width: 90%;
 }
