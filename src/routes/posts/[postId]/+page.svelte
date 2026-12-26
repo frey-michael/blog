@@ -13,7 +13,9 @@
 <Header />
 
 <div class="post">
-	<div class="post-date">{new Date(post?.date).toLocaleDateString()}</div>
+	<div class="post-date">
+		{new Date(post?.date).toLocaleDateString('en-GB', { timeZone: 'UTC' })}
+	</div>
 	<h1 class="title">{post?.title}</h1>
 	<div class="content">{@html post?.content}</div>
 </div>
