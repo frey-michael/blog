@@ -25,8 +25,8 @@ Notice, that you are still allowed to enter the Developer Program, it just liter
 
 The working way to our Fabric subscription is to get company-affiliated email addresses in your default Azure tenant. In short, simply follow these steps:
 
-1. Sign up for a free [Azure Account](https://azure.microsoft.com/en-us/free/.%22) - you can use your private email, say for example *john.doe@outlook<nolink>.com*.
-2. Once you have your Azure tenant, go to the Entra ID settings and create a user. It will be created with a new domain based on your email address such as *newuser@johndoeoutlook<nolink>.onmicrosoft<nolink>.com*. In the screenshot below you can see the newly created users blub and blob
+1. Sign up for a free [Azure Account](https://azure.microsoft.com/en-us/free/.%22) - you can use your private email, say for example _john.doe@outlook.com_.
+2. Once you have your Azure tenant, go to the Entra ID settings and create a user. It will be created with a new domain based on your email address such as _newuser@johndoeoutlook.onmicrosoft.com_. In the screenshot below you can see the newly created users blub and blob
 3. Sign up for [Fabric](https://www.microsoft.com/en-us/microsoft-fabric/getting-started) with your new user.
 
 ![Example Users](/img/post4/users.png)

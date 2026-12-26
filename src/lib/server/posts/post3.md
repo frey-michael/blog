@@ -7,7 +7,7 @@ summary: 'Yes, yet another blog post about the Liskov Substitution Principle. Th
 
 Most of us have heard of the Liskov Substitution Principle (LSP) as part of the well-known [SOLID Principles](https://en.wikipedia.org/wiki/SOLID). There are already many great examples of this principle, alas usually quite abstract ones (no pun intended). So when I recently came across a LSP violation in the wild, I was wondering how this came about. The reason turned out to be implementation details that crept into the abstractions, which I will explain in more detail below. But first, let's set the table.
 
-Simply put, the Liskov Substitution Principle states that any object of class X should be replaceable with an object of sub-class Y, extending class X, without breaking the program. The most common example I've seen regarding this is about birds. Imagine you have a super-class *Bird* that implements basic bird behaviour like flying and walking. You then implement sub-classes of specific birds to differentiate for example how they hibernate. An example implementation could look as follows.
+Simply put, the Liskov Substitution Principle states that any object of class X should be replaceable with an object of sub-class Y, extending class X, without breaking the program. The most common example I've seen regarding this is about birds. Imagine you have a super-class _Bird_ that implements basic bird behaviour like flying and walking. You then implement sub-classes of specific birds to differentiate for example how they hibernate. An example implementation could look as follows.
 
 ```java
 public abstract class Bird {
@@ -89,7 +89,7 @@ public class FileSystemManager extends StorageManager {
 
 Do you notice the similarity to the bird example? Technically, this is not even a violation of LSP as mentioned above. We could in principle substitute all occurrences of a StorageManager with instances of a FileSystemManager. However, it doesn't archive files even though as a developer you will get the impression that it does. Such intransparent behaviour is extremely difficult to notice and will cause havoc at one point or another.
 
-The reason for this issue stems from the capability of the document storage system used with some clients. These systems were able to archive files, meaning they could no longer be modified or overwritten. Since the whole program worked with the abstraction of a *StorageManager*, the easiest way to add archiving capabilities was by putting them into the base class, and simply ignoring them where irrelevant. 
+The reason for this issue stems from the capability of the document storage system used with some clients. These systems were able to archive files, meaning they could no longer be modified or overwritten. Since the whole program worked with the abstraction of a _StorageManager_, the easiest way to add archiving capabilities was by putting them into the base class, and simply ignoring them where irrelevant. 
 
 Any solution to this problem has to start with the insight, that archiving files and storing files are two different responsibilities. This offers flexibility as it allows for systems to store files without archiving them and vice versa. A straightforward way to get there is by extracting the archive method into its own interface.
 

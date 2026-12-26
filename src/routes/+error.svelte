@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import Header from '$lib/Header.svelte';
+	import Header from '#lib/Header.svelte';
 
 	const title = $derived(page.status === 404 ? 'Page not found' : 'Something went wrong');
 </script>

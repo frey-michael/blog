@@ -5,7 +5,7 @@ title: 'Access Management for Managed Data Products'
 summary: 'Data Access Management can go wrong quickly. Data Mesh encourages clear ownership of data products as a remedy to such issues. With Managed Data Products we want to incorporate this principle while also accommodating other organizational setups. This blog post shows how.'
 ---
 
-*This is part 3 of my series on managed data products. Please find an introduction and an overview of the concept in this [blog post](https://michael-frey.ch/posts/1f2d9090-7ec6-4eaa-a4cb-ea57fd11c0d5)*
+_This is part 3 of my series on managed data products. Please find an introduction and an overview of the concept in this [blog post](https://michael-frey.ch/posts/1f2d9090-7ec6-4eaa-a4cb-ea57fd11c0d5)_
 
 Regardless of whether analytics are centralized or distributed across business domains, data access is a major concern and needs to be taken care of. Such matters get even more important if business domains are involved with personally identifiable information (PII) or similarly sensitive data. We want to take a closer look at the setting of managed data products and what special requirements for access control - if any - arise from this scenario.
 
@@ -24,7 +24,7 @@ General Knowledge Limited is a foundation providing a platform to publish and sh
 
 Interestingly, the makeshift way of John Doe's Paper Company Incorporated usually goes a long way; especially for small companies. And depending on your needs, it might even make sense to spend your effort elsewhere unless you really need better access control. In the context of data products, however, this approach can become tricky quite fast. Moreover, there is one special aspect of managed data products, that makes solid role-based access indispensable:
 
-> **A data product provider cannot — and should not — manage internal access for its customers**
+> *A data product provider cannot — and should not — manage internal access for its customers*
 
 Let us investigate this statement to make it clearer. Assume that we deploy a decent amount of data products to a customer - say for instance John's company. If access would be handled by us as the provider, we might get a request the next day from James to read data from one of the products. How would we know, if this access is required or within James' competence? The only way we could make sure is to ask around in John's company and even if we would get a positive response, do we as a provider want to take on this kind of respnsibility? At the very least, such an approach to access management is inefficient. Thus, we need to make sure, that a customer of managed data products can set up access himself. In the next part we are going to investigate how.
 
@@ -32,7 +32,7 @@ Let us investigate this statement to make it clearer. Assume that we deploy a de
 
 Recall the basic notion of a data product and its related concepts illustrated in the drawing below.
 
-A **data product** is a self-sufficient, reusable package containing data and metadata that can be run and consumed independently of any other data products. Any data product contains at least one **output port** (or outport). An outport is a standardized interface or gateway that enables authorized consumers to access, query, or consume data. Different outports of the same data product offer different views such as filtered data or different output formats. Data products can be grouped into **domains**, which often correlate to business domains and the respective team in charge.
+A *data product* is a self-sufficient, reusable package containing data and metadata that can be run and consumed independently of any other data products. Any data product contains at least one *output port* (or outport). An outport is a standardized interface or gateway that enables authorized consumers to access, query, or consume data. Different outports of the same data product offer different views such as filtered data or different output formats. Data products can be grouped into *domains*, which often correlate to business domains and the respective team in charge.
 
 ![Data Product, Domains and Outports](/img/post7/dp_schematic.png)
 
@@ -42,8 +42,8 @@ We need to give a customer the means to manage access on outport level, because 
 
 In other words, we want to have a generic hierarchy of access levels, which any customer can use to manage their data products individually. Two important points regarding this approach are:
 
-- **Flexibility** Any access model can be set up with this approach. If a customer feels comfortable giving all the data to all of the employees, they can all be part of the one and only platform group. On the other hand, users can be given access to single outports only. Depending on the IAM solution at the customer, even complex approval schemes and time-limited access are within the realm of possibilities.
-- **Generic Roles** Since the data product provider knows nothing of the customer's access right management, any assumption about required roles are most likely wrong. Therefore, any combination must be taken into account. In other words, every outport, every data product and every domain will require a specific role which needs to be set up by default. This can result in quite a large number of security groups. Fortunately, these are usually quite lightweight objects.
+- *Flexibility* Any access model can be set up with this approach. If a customer feels comfortable giving all the data to all of the employees, they can all be part of the one and only platform group. On the other hand, users can be given access to single outports only. Depending on the IAM solution at the customer, even complex approval schemes and time-limited access are within the realm of possibilities.
+- *Generic Roles* Since the data product provider knows nothing of the customer's access right management, any assumption about required roles are most likely wrong. Therefore, any combination must be taken into account. In other words, every outport, every data product and every domain will require a specific role which needs to be set up by default. This can result in quite a large number of security groups. Fortunately, these are usually quite lightweight objects.
 
 ## Implementation in Microsoft Fabric
 
