@@ -18,7 +18,7 @@ Luckily, we were able to base our solution on a bulletproof and battle-tested pl
 
 ## Fair Enough, But Why Data Mesh?
 
-After evaluating the status quo and the feedback from customers, it became clear quite quickly that a data mesh lends itself naturally to fixing some of the most pressing issues. Especially the shift to regarding data as a product facilitates many longed-for changes. Two of the most important points are customization and modularity.
+After we evaluated the status quo and the feedback from customers, it became clear quite quickly that a data mesh lends itself naturally to fixing some of the most pressing issues. Especially the shift to regarding data as a product facilitates many longed-for changes. Two of the most important points are customization and modularity.
 
 ![Customization and modularity using data mesh](/img/post5/custom_mod.png)
 _Data as a product is an enabler for modularity and customization_
@@ -37,7 +37,7 @@ Extending on customization, sometimes customers not only want things done differ
 
 Productizing data helps by making dependencies explicit, thus making it possible to avoid consuming data products deemed unnecessary. Doing so comes with three benefits: no resources are wasted to compute and store data that is literally ignored, a provider can make pricing more competitive by only charging for the products the customer actually wants, and finally, we get a better picture of which data is actually useful.
 
-## Managed Data Products and its Challenges
+## Managed Data Products and Their Challenges
 
 We just established the need to package data as products as evangelized by the data mesh paradigm. To distinguish data products delivered to third-party consumers from the ordinary concept, we started calling them _Managed Data Products_.
 
@@ -45,20 +45,20 @@ Managed Data Products bear many difficulties and interesting issues. An initial 
 
 ### Setup & Maintenance
 
-Data products need to be run and the outcome needs to be stored. While we already defined that we want to use cloud resources, we did not specify how the customer and the provider interact with them. Interesting questions in this regard concern the deployment setup of data products as well as life cycle management. Especially given, that data across customers might be sensitive and access to it will be regulated by compliance requirements. 
+Data products need to be run and the outcome needs to be stored. While we already defined that we want to use cloud resources, we did not specify how the customer and the provider interact with them. Interesting questions in this regard concern the deployment setup of data products as well as life cycle management, especially given that data across customers might be sensitive and access to it will be regulated by compliance requirements. 
 
 ### Ideation
 
 Before data products are deployed, they have to be bought by customers. Designing relevant data products for multiple customers is a hard ask in itself. The more refined such products are, the more value they supposedly offer. At the same time, data products are by definition less generic, the more sophisticated they become.
 
-Apart from designing useful data products, their upstream dependencies need to be evaluated carefully as well. The offer will no longer be perceived as modular, if every single data product requires countless upstream dependencies to be installed as well. 
+Apart from designing useful data products, we need to evaluate their upstream dependencies carefully as well. The offer will no longer be perceived as modular if every single data product requires countless upstream dependencies to be installed as well. 
 
 ### Customer Interaction
 
-Finally, there are many interesting questions coming up with regards to interaction patterns. 
+Finally, there are many interesting questions coming up with regard to interaction patterns. 
 - How do customers control access within their organization to the managed data products?
 - Can different organizational models make use of the platform and its data products?
 - What are ways to test and validate managed data products on the customer side?
 - How can metadata be added dynamically to managed data products?
 
-Also, the discussion about customization has a lot more depth than initially advertised. Different kinds of customization can be handled with different approaches to reduce the resulting complexity. Additionally, we want to make sure, that customers can use managed data products on top of their custom intermediary ones.
+Also, the discussion about customization has a lot more depth than initially advertised. Different kinds of customization can be handled with different approaches to reduce the resulting complexity. Additionally, we want to make sure that customers can use managed data products on top of their custom intermediary ones.
