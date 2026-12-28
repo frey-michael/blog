@@ -5,7 +5,7 @@ title: 'Optimizing Data Product Dependencies with Linear Programming'
 summary: 'In the setting of Data Mesh as a Service and Managed Data Products, modularity and efficiency are key success factors. Different customers have different analytic needs for which they expect tailor-made solutions. Providing such products that are nonetheless generic in their nature poses an interesting challenge with an even more interesting solution from the realm of operations research.'
 ---
 
-*This is part 2 of my series on managed data products. Please find an introduction and an overview of the concept in this [blog post](https://michael-frey.ch/posts/1f2d9090-7ec6-4eaa-a4cb-ea57fd11c0d5)*
+_This is part 2 of my series on managed data products. Please find an introduction and an overview of the concept in this [blog post](https://michael-frey.ch/posts/1f2d9090-7ec6-4eaa-a4cb-ea57fd11c0d5)_
 
 In the introductory blog post about Data Mesh as a Service, we discovered one particular challenge to optimize upstream dependencies. This time, we want to take a closer look at how to tackle this issue. But first let us revisit the problem in more detail.
 
@@ -37,7 +37,7 @@ Assume you are the head of a manufacturing plant. Your plant produces both balls
 
 This example problem can be expressed with linear inequalities as follows.
 
-$$
+```math
 \begin{alignat*}{3}
 \max \quad 20x &+ 10 y \\
 \text{subject to} \quad 3x &+ 1y \quad &\leq \quad &60 \\
@@ -45,7 +45,7 @@ $$
 x &&\geq \quad &0\\
 y &&\geq \quad &0 \\
 \end{alignat*}
-$$
+```
 
 Since this problem only uses two variables (the number of balls and sticks), we can also display the system and its possible solutions in a Cartesian graph. The solution will be found in one of the corner points and can be computed to gain a profit of exactly 528.57$. Unfortunately, standard algorithms assume variables to be a floating point number, which translates badly to units of balls and sticks. But we will not dive into this issue for the time being.
 
@@ -57,13 +57,13 @@ In the next section we will now apply this approach to find bronze products that
 
 Getting back to our original question, we now need to formalize constraints and an optimization goal that express the need for efficient dependencies from gold products to bronze products. The biggest challenge might be defining variables that make meaningful statements possible in the first place. For this purpose we will use binary variables, which can only have two different values - 0 or 1. Such variables are used to model decisions essentially saying that whatever statement the variable models is true or false.
 
-More precisely, we will use two types of variables: $gb_{i,j}$ is 1 if and only if gold product $i$ uses bronze product $j$, $bt_{k,l}$ is 1 if and only if bronze product $k$ contains source table $l$. Notice that we will have many more variables as in our example problem. Assuming there are 10 source tables, 10 bronze data products and 5 gold data products. We will have a hundred variables describing which source table is in which bronze product ($bt_{k,l}$) and 50 variables for dependencies of gold products to bronze products ($gb_{i,j}$). As an example: $bt_{1,5} = 1$ means that bronze data product 1 contains source table 5. 
+More precisely, we will use two types of variables: $`gb_{i,j}`$ is 1 if and only if gold product $`i`$ uses bronze product $`j`$, $`bt_{k,l}`$ is 1 if and only if bronze product $`k`$ contains source table $`l`$. Notice that we will have many more variables as in our example problem. Assuming there are 10 source tables, 10 bronze data products and 5 gold data products. We will have a hundred variables describing which source table is in which bronze product ($`bt_{k,l}`$) and 50 variables for dependencies of gold products to bronze products ($`gb_{i,j}`$). As an example: $`bt_{1,5} = 1`$ means that bronze data product 1 contains source table 5. 
 
 You are probably wondering now what source table 5 might be. Of course, source tables usually have more descriptive names. However, for the sake of shorter variable names we enumerate them. Since we know already all of our source tables and gold data products we can easily assign each one a number. This operation is a bit more involved when it comes to bronze product. Remember that we want to define nice and tidy bronze products in the first place, so how should we enumerate them? The simple solution is to just guess. If we find 20 bronze products a reasonable number, we can define the variables accordingly and let the computation run. If we are not satisfied with the result, we can still start a second run with more or less bronze products.
 
 After all of these preparations, we are now finally able to set up the linear system.
 
-$$
+```math
 \begin{alignat*}{2}
 \min &\sum_{ijk} t_k \cdot gb_{ij}\cdot bt_{jk} \quad \\
 
@@ -73,9 +73,9 @@ $$
 
 \end{alignat*}
 
-$$
+```
 
-The linear system consists of a minimization goal and three constraints. The goal computes all tables that are being used by dependencies and multiplies them with a constant $t_k$ that indicates the size of source table $k$. This value could either be the number of rows or its physical size in MB and works as a penalty for your solution that you want to keep as low as possible. Notice that the goal is strictly speaking not linear. However, there are linearization methods to fix this, which you can find in the actual implementation.
+The linear system consists of a minimization goal and three constraints. The goal computes all tables that are being used by dependencies and multiplies them with a constant $`t_k`$ that indicates the size of source table $`k`$. This value could either be the number of rows or its physical size in MB and works as a penalty for your solution that you want to keep as low as possible. Notice that the goal is strictly speaking not linear. However, there are linearization methods to fix this, which you can find in the actual implementation.
 The first constraint makes sure, that every source table is part of exactly one bronze product while the second constraint makes sure to have no more than five source tables per bronze product. 
 The last constraint is the most essential one - it guarantees that all required dependencies from gold products to source tables are satisfied within configuration found.
 

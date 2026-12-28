@@ -1,4 +1,5 @@
 <script lang="ts">
+	import 'katex/dist/katex.min.css';
 	import '../themes/main.css';
 	import '../themes/prism-atom-dark.css';
 	interface Props {

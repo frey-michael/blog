@@ -1,4 +1,4 @@
-import posts from '$lib/server/posts';
+import posts from '#lib/server/posts/index.ts';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = () => ({

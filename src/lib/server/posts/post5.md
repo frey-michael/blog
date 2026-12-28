@@ -5,10 +5,10 @@ title: 'Data Mesh as a Service'
 summary: 'This introductory post explores the approach and challenges of serving data and analytics with so-called managed data products.'
 ---
 
-*This is an introduction to my series on managed data products. You can find more details on particular topics in the list below.*
-- [*Optimizing Data Product Dependencies*](https://michael-frey.ch/posts/207451af-c484-4f2f-bb7c-e702cea2f3be)
-- [*Access Management*](https://michael-frey.ch/posts/a4312345-bc53-4272-9596-fc7a601dcf6c)
-- [*Data Products in Microsoft Fabric*](https://michael-frey.ch/posts/1b43216f-1001-48ed-a11a-7c15b8585ec5)
+_This is an introduction to my series on managed data products. You can find more details on particular topics in the list below._
+- [_Optimizing Data Product Dependencies_](https://michael-frey.ch/posts/207451af-c484-4f2f-bb7c-e702cea2f3be)
+- [_Access Management_](https://michael-frey.ch/posts/a4312345-bc53-4272-9596-fc7a601dcf6c)
+- [_Data Products in Microsoft Fabric_](https://michael-frey.ch/posts/1b43216f-1001-48ed-a11a-7c15b8585ec5)
 
 In May of 2025, I was asked to join a seemingly innocent-looking project. We were tasked with modernizing a long-running data warehouse setup and ensuring that our new solution would run on cloud resources instead of on-prem servers.
 
@@ -21,7 +21,7 @@ Luckily, we were able to base our solution on a bulletproof and battle-tested pl
 After evaluating the status quo and the feedback from customers, it became clear quite quickly that a data mesh lends itself naturally to fixing some of the most pressing issues. Especially the shift to regarding data as a product facilitates many longed-for changes. Two of the most important points are customization and modularity.
 
 ![Customization and modularity using data mesh](/img/post5/custom_mod.png)
-*Data as a product is an enabler for modularity and customization*
+_Data as a product is an enabler for modularity and customization_
 
 ### Customization
 
@@ -39,7 +39,7 @@ Productizing data helps by making dependencies explicit, thus making it possible
 
 ## Managed Data Products and its Challenges
 
-We just established the need to package data as products as evangelized by the data mesh paradigm. To distinguish data products delivered to third-party consumers from the ordinary concept, we started calling them *Managed Data Products*.
+We just established the need to package data as products as evangelized by the data mesh paradigm. To distinguish data products delivered to third-party consumers from the ordinary concept, we started calling them _Managed Data Products_.
 
 Managed Data Products bear many difficulties and interesting issues. An initial overview of them can be found below. The most intriguing ones will be highlighted in subsequent blog posts. 
 

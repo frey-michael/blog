@@ -5,7 +5,7 @@ title: 'Data Products in Microsoft Fabric'
 summary: 'When discussing details of managed data products, it can be helpful to have a clear picture of reference implementation. Since we currently work predominantly with Microsoft Fabric, this blog post provides a comprehensive overview of the platform features we use to create data products.'
 ---
 
-*This is part 4 of my series on managed data products. Please find an introduction and an overview of the concept in this [blog post](https://michael-frey.ch/posts/1f2d9090-7ec6-4eaa-a4cb-ea57fd11c0d5)*
+_This is part 4 of my series on managed data products. Please find an introduction and an overview of the concept in this [blog post](https://michael-frey.ch/posts/1f2d9090-7ec6-4eaa-a4cb-ea57fd11c0d5)_
 
 My [favorite definition](https://www.ibm.com/think/topics/data-product) of data products says:
 
@@ -31,9 +31,9 @@ The downside of this setup is that you will have to maintain many different work
 
 Below you can see an example of a data product in Fabric and its corresponding Github repository.
 
-Artefacts in Fabric            |  Artefacts in Repository
-:-------------------------:|:-------------------------:
-![Artefacts in Fabric](/img/post8/dp_overview_fabric.png) | ![Artefacts in Repository](/img/post8/dp_overview_git.png)
+|Artefacts in Fabric            |  Artefacts in Repository|
+|:-------------------------:|:-------------------------:|
+|![Artefacts in Fabric](/img/post8/dp_overview_fabric.png) | ![Artefacts in Repository](/img/post8/dp_overview_git.png)|
 
 ## Data and Outports
 
@@ -76,8 +76,8 @@ Quite recently there was a minor improvement in this area. Plain files can now b
 
 Afterwards, all changes to your file can be synched back and forth. In the example repository, the 'transform' notebook has a contract file stored within.
 
-Contract File in Fabric            |  Contract File in Repository
-:-------------------------:|:-------------------------:
-![Contract File in Fabric](/img/post8/dp_file_fabric.png) | ![Contract File in Repository](/img/post8/dp_file_git.png)
+|Contract File in Fabric            |  Contract File in Repository|
+|:-------------------------:|:-------------------------:|
+|![Contract File in Fabric](/img/post8/dp_file_fabric.png) | ![Contract File in Repository](/img/post8/dp_file_git.png)|
 
 Since we store most of our metadata in the corresponding outports, files in notebooks are not a huge step forward. We still need to use some deployment magic and initialization scripts to get the file to the location they belong. In general, a simple way to actually create plain text files in a workspace would be highly appreciated.
