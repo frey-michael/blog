@@ -11,7 +11,7 @@ The starting point for this post is the very first problem on [Project Euler](ht
 
 > _Find the sum of all the multiples of 3 or 5 below 1000._
 
-Of course, if you ever heard of for loops before, this problem doesn't look too challenging. A possible solution in python could be:
+Of course, if you ever heard of for loops before, this problem doesn't look too challenging. A possible solution in Python could be:
 
 ```python
 sum = 0
@@ -25,7 +25,7 @@ print(sum)
 
 However, there is a completely different and at least in some respect also simpler approach to solving this puzzle. But before diving further into it, I need to recount one of my favourite anecdotes about Carl Friedrich Gauss and summations.
 
-As the story goes, when young Gauss was still in elementary school, his teacher asked the class to sum up all numbers between 1 and 100. To the teacher's surprise, Gauss came up to him a couple of minutes later and presented the correct result instead of scribbling wildly on his board like the rest of the class. When asked how he managed to sum up all these numbers so quickly, Gauss replied that he noticed a pattern: 1 plus 100 is equal to 101, so is 2 and 99 as well as 3 and 98. Continuing in this manner, all the numbers up to 100 can be expressed as 50 times 101. Thus the formula to count all numbers from 1 to n is $`\frac{n(n+1)}{2}`$.
+As the story goes, when young Gauss was still in elementary school, his teacher asked the class to sum up all numbers between 1 and 100. To the teacher's surprise, Gauss came up to him a couple of minutes later and presented the correct result instead of scribbling wildly on his board like the rest of the class. When asked how he managed to sum up all these numbers so quickly, Gauss replied that he noticed a pattern: 1 plus 100 is equal to 101, and so are 2 plus 99 and 3 plus 98. Continuing in this manner, we can express the sum of all the numbers up to 100 as 50 times 101. Thus the formula to count all numbers from 1 to n is $`\frac{n(n+1)}{2}`$.
 
 Back to our problem, we start the alternative approach by reformulating the task: we build sums of multiples of 3 and 5 below 1000, respectively. We also subtract multiples of their least common multiple, which is 15. This is due to the fact that these numbers occur twice as multiples of both 3 and 5 and are therefore counted twice.
 
@@ -58,4 +58,4 @@ At this point, the connection to the story above should become quite obvious. In
 \end{align*}
 ```
 
-Admittedly, in this rather simple puzzle, even the straight-forward approach was rather simple and it's hard to see the benefits of the alternate solution. However, I find it fascinating, that it could technically be solved without using any additional devices at all! In this respect, it serves as an analogy to many real business problems where constrained resources, complex requirements and chaotic legacy code bases can leave you clueless about how to implement the next feature or solve a nasty bug. Maybe there's a much simpler way if you only look far enough.
+Admittedly, in this rather simple puzzle, even the straightforward approach was rather simple and it's hard to see the benefits of the alternate solution. However, I find it fascinating that it could technically be solved without using any additional devices at all! In this respect, it serves as an analogy to many real business problems where constrained resources, complex requirements and chaotic legacy code bases can leave you clueless about how to implement the next feature or solve a nasty bug. Maybe there's a much simpler way if you only look far enough.
