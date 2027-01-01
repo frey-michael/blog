@@ -31,9 +31,9 @@ But how can these two data sources nevertheless be combined for the sales report
 
 ## Layer-Based Synchronicity
 
-Centralized data platforms are often organised in synchronous layers. By synchronicity I mean that we coordinate when we load the data and when we make it available for further processing. Often data is ingested in a so-called staging layer. Data is then cleaned and served in a uniform way within the core layer and finally made available as data marts in a presentation layer. Coordination as described above, often already occurs in the staging layer but is usually at the very least present in the core layer.
+Centralized data platforms are often organised in synchronous layers. By synchronicity I mean that we coordinate when we load the data and when we make it available for further processing. Often data is ingested in a so-called staging layer. Data is then cleaned and served in a uniform way within the core layer and finally made available as data marts in a presentation layer. Coordination as described above often already occurs in the staging layer but is usually at the very least present in the core layer.
 
-Similar measures can be taken in a decentralised setting. Data products are still often thought of in layers, alas with a different meaning. Bronze, Silver and Gold usually denote the rate of data refinement. These layers usually are closer to metadata - categories for data products - than they are to technical layers. Nevertheless, we can use them the same way: we enforce synchronicity across them. For each layer, we decide on a data freshness SLA and make sure that all data products run accordingly. Bronze products might need to run daily at 3:00 AM or every two hours, depending on the setting. We just need to find the lowest common denominator for frequency and set up the schedules.
+Similar measures can be taken in a decentralised setting. Data products are still often thought of in layers, albeit with a different meaning. Bronze, Silver and Gold usually denote the degree of data refinement. These layers usually are closer to metadata - categories for data products - than they are to technical layers. Nevertheless, we can use them the same way: we enforce synchronicity across them. For each layer, we decide on a data freshness SLA and make sure that all data products run accordingly. Bronze products might need to run daily at 3:00 AM or every two hours, depending on the setting. We just need to find the lowest common denominator for frequency and set up the schedules.
 
 This approach is often welcomed by data teams simply because it's similar to how data pipelines used to work. However, we can also look at eventual consistency as a possible advantage rather than an issue to solve.
 
@@ -50,11 +50,11 @@ Imagine product management would like to find badly performing products with lit
 
 ### Scenario 2: Weekly sales numbers with drill-down
 
-Maybe the sales team needs the report to analyse purchases over time to make sure it hits its quarterly goals and can initiate counter-measures if necessary. Naturally, products can be used to aggregate numbers in this context and to generate insights. So can location, marketing campaigns, seasonal purchasing behaviour and many other factors. With this goal in mind, every data entry in the purchase table is valuable. Missing product references can easily be attributed to an 'undefined' product to make it transparent for analysis. 
+Maybe the sales team needs the report to analyse purchases over time to make sure it hits its quarterly goals and can initiate countermeasures if necessary. Naturally, products can be used to aggregate numbers in this context and to generate insights. So can location, marketing campaigns, seasonal purchasing behaviour and many other factors. With this goal in mind, every data entry in the purchase table is valuable. Missing product references can easily be attributed to an 'undefined' product to make it transparent for analysis. 
 
 ### Scenario 3: One-Off report to measure success of the marketing campaign
 
-As described above, the shop actually started advertising a new kind of sneaker and now marketing wants to see first indicators of whether the campaign brought people into their stores. Of course, we need to have the shoe in our product table to generate such a report. Otherwise the report will be of no use. In this scenario, we want to make sure that we update the product data as soon as the new model is enlisted and combine it with all the sales data we get.
+As described above, the shop actually started advertising a new kind of sneaker and now marketing wants to see first indicators of whether the campaign brought people into their stores. Of course, we need to have the shoe in our product table to generate such a report. Otherwise the report will be of no use. In this scenario, we want to make sure that we update the product data as soon as the new model is listed and combine it with all the sales data we get.
 
 So do we need to wait for the product table? It depends! What changes from one scenario to the next is what we need to know about a purchase before we can use it. Assigning it to an 'undefined' product lets us count it towards total sales. It doesn't tell us which sneaker we sold. Only the consumer can tell us whether that distinction matters for the report. Enforcing synchronous data early on favours some use cases while rendering others much more difficult to achieve.
 
@@ -66,7 +66,7 @@ I'd leave that decision as close to the consumer as possible. The team building 
 
 ### Error Handling
 
-Maybe the new sneaker is not present in the product table yet because of a data validation issue rather than different loading cycles. It might have accidentally received a duplicate product id. By enforcing consistency, we have to discard perfectly fine purchase data because of an unrelated error even though other reports would prefer to have the latest data. Going further, a widespread issue in the product data could lead to all purchase data not being available for some time, simply because its references can temporarily not be resolved. When we embrace asynchronicity, the negative effects of data issues and technical problems are much more contained. 
+Maybe the new sneaker is not present in the product table yet because of a data validation issue rather than different loading cycles. It might have accidentally received a duplicate product ID. By enforcing consistency, we have to discard perfectly fine purchase data because of an unrelated error even though other reports would prefer to have the latest data. Going further, a widespread issue in the product data could lead to all purchase data not being available for some time, simply because its references can temporarily not be resolved. When we embrace asynchronicity, the negative effects of data issues and technical problems are much more contained. 
 
 ### Orchestration
 
@@ -76,4 +76,4 @@ Data quite naturally has different life cycles. Product updates tend to be inser
 
 Finally, asynchronicity does not only decouple data products on a technical level. It enables data teams to serve purposeful data products in an autonomous way. Enforced synchronicity, on the other hand, requires close alignment across large groups of teams. Coordination has to take place across whole layers as well as between different customers in order to sufficiently serve different - and often contradicting - data needs.
 
-For all these reasons, I encourage you to rethink your position on consistency in analytics solutions. What do your data consumers actually need? It might just happen that eventual consistency makes all of your lives a little bit easier.
+So what about our dinner guests? If the person bringing dessert is stuck in traffic, would you let the soup go cold? And what if you're throwing a surprise birthday party and it's the birthday girl who's running late? Before you make all your guests wait, ask them who they actually need at the table. Some of them might be quite happy to get started!
