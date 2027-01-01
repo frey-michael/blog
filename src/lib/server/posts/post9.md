@@ -9,7 +9,7 @@ _An eventually consistent system ensures that if no new updates are made to a gi
 
 Eventual Consistency has been a hot topic for distributed software systems for decades already. It is of great help in decoupling systems and making them scalable. For instance, an article description can be changed in the database while a customer is currently finishing an online order of this very article. The customer will see the updated description either in the next step of the checkout process, the final order confirmation or never, depending on the implementation. 
 
-Ever since distributed systems made their debut in data solutions, we have been bound to discuss the same issues in analytics as well. What consistency model do we enforce within a single data product and across multiple ones? How do we guarantee this model and how can consumers best work with it? Let's have a closer look!
+Ever since distributed systems made their debut in data solutions, we have been bound to discuss the same issues in analytics as well. How much consistency should we enforce across data products and how much can we leave to the consumer? Let's have a closer look!
 
 ## Asynchronous Life 
 
@@ -21,13 +21,17 @@ We encounter similar challenges in analytics. Given that the shoe store requires
 
 ![Foreign Keys in Asynchronous Data Products](/img/post9/synch_dilemma.png)
 
-Assuming a decentralized data solution with independent domains, we can imagine an environment as depicted above. There is a domain for orders with a purchase table which references products from a product table that is maintained by a different domain team. Now since these domains operate independently of each other, they each might have different approaches to presenting their respective data. In particular, there is no guarantee that both the purchase table and the product table represent the same point in time. This in turn can lead to purchase entries without the corresponding product being available in the product table. 
+Assuming a decentralized data solution with independent domains, we can imagine an environment as depicted above. There is a domain for orders with a purchase table which references products from a product table that is maintained by a different domain team. Now since these domains operate independently of each other, they each might have different approaches to presenting their respective data. In particular, there is no guarantee that both the purchase table and the product table represent the same point in time. This in turn can lead to purchase entries without the corresponding product being available in the product table.
+
+So what exactly is out of sync here? Let's start with data freshness. How far behind the shop's order system is our purchase table? Whether the purchase and product tables reflect the state of the shop at the same point in time is a question of point-in-time consistency. And whether every purchase references an existing entry in the product table is a question of referential integrity.
+
+Suppose the product table is a day behind. As long as we only sell products that were already in the table yesterday, every purchase can still have a valid reference. Sell the first pair of a brand-new sneaker today and we might have to wait for the next product update to find a match. Even if both tables eventually catch up with their respective sources, that alone doesn't guarantee a match at the time we run our report.
 
 But how can these two data sources nevertheless be combined for the sales report? Let's look at two different methods.
 
 ## Layer-Based Synchronicity
 
-Centralized data platforms are inherently organised in synchronous layers. Often data is ingested in a so-called staging layer. Data is then cleaned and served in a uniform way within the core layer and finally made available as data marts in a presentation layer. Centralized batch processing makes sure that data across different tables or domains is provided consistently for a common point in time. Often, the staging layer already loads data with synchronous batches across different sources. At the very least, the core layer is built consistently.
+Centralized data platforms are often organised in synchronous layers. By synchronicity I mean that we coordinate when we load the data and when we make it available for further processing. Often data is ingested in a so-called staging layer. Data is then cleaned and served in a uniform way within the core layer and finally made available as data marts in a presentation layer. Coordination as described above, often already occurs in the staging layer but is usually at the very least present in the core layer.
 
 Similar measures can be taken in a decentralised setting. Data products are still often thought of in layers, alas with a different meaning. Bronze, Silver and Gold usually denote the rate of data refinement. These layers usually are closer to metadata - categories for data products - than they are to technical layers. Nevertheless, we can use them the same way: we enforce synchronicity across them. For each layer, we decide on a data freshness SLA and make sure that all data products run accordingly. Bronze products might need to run daily at 3:00 AM or every two hours, depending on the setting. We just need to find the lowest common denominator for frequency and set up the schedules.
 
@@ -52,11 +56,13 @@ Maybe the sales team needs the report to analyse purchases over time to make sur
 
 As described above, the shop actually started advertising a new kind of sneaker and now marketing wants to see first indicators of whether the campaign brought people into their stores. Of course, we need to have the shoe in our product table to generate such a report. Otherwise the report will be of no use. In this scenario, we want to make sure that we update the product data as soon as the new model is enlisted and combine it with all the sales data we get.
 
-Notice that none of these scenarios actually need consistent data to reach their goal. On the contrary, in some situations it can be advantageous to have data available that would have been discarded to synchronize points in time across data sources. Data product thinking can thus not only be applied to interfaces and contracts but also to data freshness and consistency: it is impossible to guess the intentions of the downstream consumer. Thus data products with a single, well-defined purpose are easier to use (and easier to provide) than monolithic, interconnected data models.
+So do we need to wait for the product table? It depends! What changes from one scenario to the next is what we need to know about a purchase before we can use it. Assigning it to an 'undefined' product lets us count it towards total sales. It doesn't tell us which sneaker we sold. Only the consumer can tell us whether that distinction matters for the report. Enforcing synchronous data early on favours some use cases while rendering others much more difficult to achieve.
 
 ## But I Really Need Synchronous Data!
 
-Taking a closer look, we see that all the remedies discussed above actually lead to synchronous data. However, all of the scenarios differ in their definition of the leading entity and therefore in the understanding of synchronicity. Should purchases without a valid product reference be discarded, simply made transparent or only be considered once the product data is updated? The correct answer depends on the data consumer and should thus also be tackled at that stage. As seen before, this approach requires a mindset shift and possibly also upskilling but comes with a bunch of other upsides as well.
+You might well do! If your report needs both tables as they stood at midnight, you'll want to check that both data products can provide that snapshot before you publish it. But should the sales team have to wait for the product table before they can get their weekly sales figures?
+
+I'd leave that decision as close to the consumer as possible. The team building your report can coordinate the two inputs it needs while other consumers continue to use the purchase data as soon as it's available. As seen before, this approach requires a mindset shift and possibly also upskilling but comes with a bunch of other upsides as well.
 
 ### Error Handling
 
