@@ -1,7 +1,7 @@
 ---
 id: '7e524f53-c7e3-4e90-b5aa-836583bdb44e'
 date: 2026-12-29
-title: 'Eventual Consistency for Analytics'
+title: 'The Late, the Early and the Missing - Eventual Consistency for Analytics'
 summary: 'Imagine you organise a fancy dinner. However, some guests do not arrive on time. Are they stuck in traffic or did they forget altogether? You could give them a call but the food will be ready shortly and you don`t want to keep your other guests waiting. Are the missing guests really that essential? Now replace guests with data items and the dinner-party with a business report and you have a good grasp about this articles main topic.'
 ---
 
@@ -21,16 +21,53 @@ We encounter similar challenges in analytics. Given that the shoe store requires
 
 ![Foreign Keys in Asynchronous Data Products](/img/post9/synch_dilemma.png)
 
-Assuming a decentralized data solution with independenct domains, we can imagine an environment as depicted above. There is a domain for orders with a purchase table which references products from a product table that is maintained by a different domain team. Now since these domains operate independently of each other, they each might have different approaches of presenting their respective data. In particular, there is no guarantee that both the purchase table and the product table represent the same point in time. This in turn can lead to purchase entries without the corresponding product being available in the product table. 
+Assuming a decentralized data solution with independent domains, we can imagine an environment as depicted above. There is a domain for orders with a purchase table which references products from a product table that is maintained by a different domain team. Now since these domains operate independently of each other, they each might have different approaches of presenting their respective data. In particular, there is no guarantee that both the purchase table and the product table represent the same point in time. This in turn can lead to purchase entries without the corresponding product being available in the product table. 
 
 But how can these two data sources nevertheless be combined for the sales report? Let's look at two different methods.
 
-## Traditional Solution
+## Layer-Based Synchronicity
 
-## Synchronous Consumers
+Centralized data platforms are inherently organised in synchronous layers. Often data is ingested in a so called staging layer, data is then cleaned and served in a uniform way within the core layer and finally made available as data marts in a presentation layer. Centralized batch processing makes sure that data across different tables or domains is provided consistenty with for a common point in time. Often, the staging layer already loads data with synchronous batches across different sources. At the very least, the core layer is built consistently.
+
+Similar measures can be taken in a decentralised setting. Data products are still often thought of in layers, alas with different meaning. Bronze, Silver and Gold usually denote the rate of data refinement. These layers usually are closer to metadata - categories for data products - than they are to technical layers. Nevertheless, we can use them the same way: we enforce synchronicity across them. For each layer, we decide for a data freshness SLA and make sure that all data products run accordingly. Bronze products might need to run daily at 3:00 AM or every two hours, depending on the setting. We just need find the lowest common denominator for frequency and set up the schedules.
+
+This approach is often welcomed by data teams simply because it's similar to how data pipelines used to work. However, we can also look at eventual consistency as a possible advantage rather than an issue to solve.
+
+## Embrace Asynchronicity
+
+Remember our problem scenario: we want to compute a sales report using product and purchase data, but it could happen that purchases reference products that are not yet available in the respective data product. 
+
+Up until now, we immediately assumed the need to resolve this inconsistency - but do we really? We didn't talk an awful lot about the details of the sales report but maybe we should. What is its main purpose? 
+
+
+### Scenario 1: Find product candidates to discontinue
+
+Imagine product management would like to find bad performing products with little to no sales in recent months. Using this data, they can decide which products to remove from shelves or which contracts to cancel at the next renewal period. It should be clear that products that are not showing up yet because they have only just been added to the portfolio will not be relevant for this question. Thus purchases without a proper product reference can simply be discarded.
+
+### Scenario 2: Weekly sales numbers with drill-down
+
+Maybe the sales team needs the report to analyse purchases over time to make sure it hits it quarterly goals and can initiate counter-measures if necessary. Naturally, products can be used to aggregate numbers in this context and to generate insights. So can location, marketing campaigns, seasonal purchasing behaviour and many other factors. With this goal in mind, every data entry in the purchase table is valuable. Missing product references can easily be attributed to an 'undefined' product to make it transparent for analysis. 
+
+### Scenario 3: One-Off report to measure success of the marketing campaign
+
+As described above, the shop actually started advertising a new kind of sneaker and now marketing wants to see first indicators whether the campaing brought people into their stores. Of course, we need to have the shoe in our product table to generate such a report. Otherwise the report will be of no use. In this scenario, we want to make that we update the product data as soon as the new model is enlisted and combine it with all the sales data we get.
+
+Notice that none of these scenarios actually need consistent data to reach their goal. On the contrary, in some situations it can be advantaguous to have data availabe that would have been discarded to synchronize points in time across data sources. Data product thinking can thus not only be applied to interfaces and contracts but also to data freshness and consistency: it is impossible to guess the intentions of the downstream consumer. Thus data products with a single, well-defined purpose are easier to use (and easier provided) than monolithic, interconnected data models.
+
+## But I Really Need Synchronous Data!
+
+Taking a closer look, all the remedies discussed above actually lead to synchronous data. However, all of the scenarios differ in their definition of the leading entity and therefore in the understanding of synchronicity. Should purchases without valid product reference be discarded, simply made transparent or only be considered once the product data is updated? The correct answer depends on the data consumer and should thus also be tackled at that stage. As seen before, this approach requires a mindset shift and possibly also upskilling but comes with a bunch of other upsides as well.
 
 ### Error Handling
 
+Maybe the new sneaker is not present in the product table yet because of a data validation issue rather than different loading cycles. It might have accidentally received a duplicate product id. By enforcing consistency, perfectly fine purchase data has to be discarded because of a unrelated error even though other reports would prefer to have the latest data. Going further, an widespread issue in the product data could lead to all purchase data not being available for some time, simply because its references can temporarily not be resolved. By embracing asynchronicity, the negative effects of data issues and technical problems are much more contained. 
+
 ### Orchestration
 
-### Life Cycling
+Data quite naturally has different life cycles. Product updates tend to be inserted in batches during off-hours. On the other hand, purchase data is generated constantly and could technically be streamed with near-real time frequency into analytical solutions. By insisting on data synchronicity, life cycles are coupled together, often with negative consequences. Keeping them independent, on the other hand, forms the foundation to serve different data needs. By streaming purchase data, intra-day reporting is possible without forcing useless updates every couple of minutes to a product database.
+
+### Communication Decoupling
+
+Finally, asynchronicity does not only decouple data products on a technical level. It enables data teams to serve purposeful data products in an autonomous way. Enforced synchronicity on the other hand requires close alignment across large groups of teams. Coordination has to take place across whole layers as well as between different customers in order to sufficiently serve different - and often contradicting - data needs.
+
+For all these reasons, I encourage you to rethink your position on consistency in analytics solution. What do your data consumer actually need? It might just happen, that eventual consistency makes all of your lifes a little bit easier.
