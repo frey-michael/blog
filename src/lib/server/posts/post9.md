@@ -56,6 +56,8 @@ Maybe the sales team needs the report to analyse purchases over time to make sur
 
 As described above, the shop actually started advertising a new kind of sneaker and now marketing wants to see first indicators of whether the campaign brought people into their stores. Of course, we need to have the shoe in our product table to generate such a report. Otherwise the report will be of no use. In this scenario, we want to make sure that we update the product data as soon as the new model is listed and combine it with all the sales data we get.
 
+![Scenario Overview](/img/post9/missing_reference.png)
+
 So do we need to wait for the product table? It depends! What changes from one scenario to the next is what we need to know about a purchase before we can use it. Assigning it to an 'undefined' product lets us count it towards total sales. It doesn't tell us which sneaker we sold. Only the consumer can tell us whether that distinction matters for the report. Enforcing synchronous data early on favours some use cases while rendering others much more difficult to achieve.
 
 ## But I Really Need Synchronous Data!
@@ -77,3 +79,5 @@ Data quite naturally has different life cycles. Product updates tend to be inser
 Finally, asynchronicity does not only decouple data products on a technical level. It enables data teams to serve purposeful data products in an autonomous way. Enforced synchronicity, on the other hand, requires close alignment across large groups of teams. Coordination has to take place across whole layers as well as between different customers in order to sufficiently serve different - and often contradicting - data needs.
 
 So what about our dinner guests? If the person bringing dessert is stuck in traffic, would you let the soup go cold? And what if you're throwing a surprise birthday party and it's the birthday girl who's running late? Before you make all your guests wait, ask them who they actually need at the table. Some of them might be quite happy to get started!
+
+![Tardiness at Dinner handled differently](/img/post9/dinner.png)
